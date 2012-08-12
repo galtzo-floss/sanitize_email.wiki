@@ -1,14 +1,18 @@
 # Welcome to the sanitize_email wiki!
 
-## Example using SanitizeEmail.force_sanitize
+## Note all of these examples assume the following:
 
-Assuming you have set `:activation_proc` such that sanitize email is 'always on':
+You have set `:activation_proc` such that sanitize email is 'always on':
 
 ```
 SanitizeEmail::Config.configure do |config|
   config[:activation_proc] = Proc.new {true}
 end
+```
 
+## Example using SanitizeEmail.force_sanitize
+
+```
 class User < ActiveRecord::Base
   def test_signup_email_me_only
     SanitizeEmail.force_sanitize = true
@@ -29,13 +33,7 @@ Then if you want to send it to the actual user, instead of yourself `User.find(4
 
 ## Example using SanitizeEmail.sanitary
 
-Assuming you have set `:activation_proc` such that sanitize email is 'always on':
-
 ```
-SanitizeEmail::Config.configure do |config|
-  config[:activation_proc] = Proc.new {true}
-end
-
 class User < ActiveRecord::Base
   def test_signup_email_me_only
     SanitizeEmail.sanitary do
@@ -61,13 +59,7 @@ end
 
 ## Example using SanitizeEmail.unsanitary
 
-Assuming you have set `:activation_proc` such that sanitize email is 'always on':
-
 ```
-SanitizeEmail::Config.configure do |config|
-  config[:activation_proc] = Proc.new {true}
-end
-
 class User < ActiveRecord::Base
   def test_signup_email_me_only
     SanitizeEmail.unsanitary do
