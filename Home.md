@@ -61,7 +61,7 @@ end
 
 ```
 class User < ActiveRecord::Base
-  def test_signup_email_me_only
+  def test_signup_email_live_user_only
     SanitizeEmail.unsanitary do
       UserMailer.signup_notification(self).deliver
     end
