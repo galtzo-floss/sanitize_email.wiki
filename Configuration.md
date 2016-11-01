@@ -22,7 +22,6 @@ SanitizeEmail::Config.configure do |config|
   config[:sanitized_to] =         ENV['SANITIZE_LOCAL_EMAIL_RECIPIENT']
   config[:sanitized_cc] =         ENV['SANITIZE_LOCAL_EMAIL_CC']
   config[:sanitized_bcc] =        ENV['SANITIZE_LOCAL_EMAIL_BCC']
-  # run/call whatever logic should turn sanitize_email on and off in this Proc:
   config[:use_actual_email_prepended_to_subject] = true         # or false
   config[:use_actual_environment_prepended_to_subject] = true   # or false
   config[:use_actual_email_as_sanitized_user_name] = true       # or false
