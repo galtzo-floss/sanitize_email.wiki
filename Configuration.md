@@ -13,7 +13,7 @@ SanitizeEmail::Config.configure do |config|
     end
     if !missing_env_keys.empty?
       message = missing_env_keys.
-                map {|k| "#{k}={username}@invoice2go.com"}.
+                map {|k| "#{k}={username}@example.org"}.
                 join("\n")
       raise(RuntimeError, "\nPlease set\n\n" << message << "\n\n  in your .env.local\n")
     end
